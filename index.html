@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripku - Versi Desktop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hidden { display: none; }
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-enter { animation: modal-enter 0.3s ease-out forwards; }
+        .modal-leave { animation: modal-leave 0.3s ease-in forwards; }
+        @keyframes modal-enter {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes modal-leave {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="flex min-h-screen">
+        <!-- ===== Sidebar Navigation ===== -->
+        <aside class="w-64 bg-white shadow-md flex-shrink-0 flex flex-col">
+            <div class="h-20 flex items-center justify-center border-b">
+                <div class="flex items-center">
+                    <img src="https://images.pexels.com/photos/33360779/pexels-photo-33360779/free-photo-of-a-logo-for-a-company-called-tripku.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Tripku Logo" class="w-10 h-10 object-cover rounded-full mr-3">
+                    <span class="text-2xl font-bold text-slate-800">Tripku</span>
+                </div>
+            </div>
+            <nav class="flex-grow p-4">
+                <ul>
+                    <li><a href="#" class="nav-link flex items-center px-4 py-3 text-slate-700 rounded-lg bg-slate-100 font-semibold" data-page="home">
+                        <svg class="w-6 h-6 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+                        Home
+                    </a></li>
+                    <li><a href="#" class="nav-link flex items-center px-4 py-3 text-slate-600 rounded-lg hover:bg-slate-100 mt-2" data-page="explore">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Eksplor
+                    </a></li>
+                    <li><a href="#" class="nav-link flex items-center px-4 py-3 text-slate-600 rounded-lg hover:bg-slate-100 mt-2" data-page="saved">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.5 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg>
+                        Simpan
+                    </a></li>
+                     <li><a href="#" class="nav-link flex items-center px-4 py-3 text-slate-600 rounded-lg hover:bg-slate-100 mt-2" data-page="account">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        Akun
+                    </a></li>
+                </ul>
+            </nav>
+            <div class="p-4 border-t">
+                 <a href="https://www.roblox.com/share?code=d323f4be81d9424088360186c1853419&type=ExperienceDetails&stamp=1754660806489" target="_blank" class="block relative rounded-xl shadow-lg overflow-hidden h-48">
+                    <img src="https://images.pexels.com/photos/33360717/pexels-photo-33360717/free-photo-of-a-man-in-a-white-shirt-and-black-pants-is-walking-on-a-beach.jpeg?auto=compress&cs=tinysrgb&w=600" class="absolute w-full h-full object-cover" alt="Roblox Character in a tourist spot">
+                    <div class="absolute inset-0 bg-black/50"></div>
+                    <div class="relative p-4 text-white flex flex-col justify-end h-full">
+                        <img src="https://placehold.co/50x50/ffffff/000000?text=R" class="w-12 h-12 rounded-lg mb-2 border-2 border-white/50" alt="Roblox Logo">
+                        <h3 class="font-bold text-lg">Virtual Tour</h3>
+                        <p class="text-sm">Mainkan di Roblox!</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===== Main Content ===== -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Bar -->
+            <header class="h-20 bg-white border-b flex items-center justify-between px-8">
+                <div class="relative w-full max-w-lg">
+                    <input type="text" placeholder="Cari destinasi, kuliner, atau berita..." class="w-full px-4 py-3 pl-12 bg-slate-100 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <div class="flex items-center">
+                    <button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-full mr-4">
+                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+                    </button>
+                    <div class="w-12 h-12 rounded-full bg-slate-200">
+                        <!-- User avatar -->
+                    </div>
+                </div>
+            </header>
+            <!-- Page Content Area -->
+            <main id="main-content" class="flex-grow p-8 overflow-y-auto">
+                <!-- Content will be injected by JS -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Floating AI Button ===== -->
+    <div id="ai-fab" class="fixed bottom-8 right-8 z-40">
+        <button class="modal-trigger bg-blue-500 text-white w-16 h-16 rounded-full shadow-xl flex items-center justify-center hover:bg-blue-600 transition-transform hover:scale-110" data-modal="kangmamat">
+            <svg viewBox="0 0 100 100" class="w-10 h-10">
+                <path d="M50 82 C 40 88, 30 85, 25 78 C 20 70, 22 60, 30 55 C 38 50, 62 50, 70 55 C 78 60, 80 70, 75 78 C 70 85, 60 88, 50 82 Z" fill="#FDBF6F"/>
+                <rect x="20" y="48" width="60" height="15" rx="5" fill="#ffffff"/>
+                <rect x="18" y="46" width="64" height="15" rx="7" fill="#d1d5db"/>
+                <path d="M18 48 Q 50 30, 82 48" fill="#d1d5db"/>
+                <circle cx="38" cy="65" r="4" fill="white"/>
+                <circle cx="62" cy="65" r="4" fill="white"/>
+                <path d="M 40 75 Q 50 78, 60 75" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ===== Modal Container ===== -->
+    <div id="modal-container" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-2xl w-full max-w-lg shadow-xl relative modal-enter">
+            <!-- Content will be injected here by JS -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainContent = document.getElementById('main-content');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const modalContainer = document.getElementById('modal-container');
+            const modalContent = document.getElementById('modal-content');
+            const aiFab = document.getElementById('ai-fab');
+
+            // Modal Logic
+            function openModal(type) {
+                let contentHTML = '';
+                switch(type) {
+                    case 'transportasi':
+                        contentHTML = `<div class="p-8"><h3 class="font-bold text-2xl text-slate-800 mb-4">Mitra Transportasi</h3><p class="text-slate-600 mb-6">Kami terintegrasi dengan berbagai layanan untuk kemudahan Anda.</p><div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center"><div class="bg-slate-100 p-4 rounded-lg"><img src="https://placehold.co/100x40/1b1b1b/ffffff?text=Gojek" class="h-8 mx-auto"></div><div class="bg-slate-100 p-4 rounded-lg"><img src="https://placehold.co/100x40/ee2e24/ffffff?text=Redbus" class="h-8 mx-auto"></div><div class="bg-slate-100 p-4 rounded-lg"><img src="https://placehold.co/100x40/0055a4/ffffff?text=Damri" class="h-8 mx-auto"></div><div class="bg-slate-100 p-4 rounded-lg"><img src="https://placehold.co/100x40/00a9e2/ffffff?text=Bluebird" class="h-8 mx-auto"></div></div></div>`;
+                        break;
+                    case 'vacation':
+                         contentHTML = `<div class="p-8 text-center"><div class="w-24 h-24 bg-purple-100 rounded-full flex items-center justify-center shadow-lg mb-4 mx-auto"><svg class="w-12 h-12 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" /></svg></div><h3 class="font-bold text-2xl text-slate-800 mb-2">Liburan Gak Pake Duit!</h3><p class="text-slate-600">Betul, kamu bisa liburan gratis via Roblox. Kumpulkan poin dan menangkan hadiahnya!</p></div>`;
+                        break;
+                    case 'marketplace':
+                        contentHTML = `<div class="p-8"><h3 class="font-bold text-2xl text-slate-800 mb-4">Marketplace</h3><div class="space-y-6"><div><h4 class="font-semibold text-slate-700 mb-2">Beli Oleh-Oleh</h4><div class="flex space-x-2 text-sm"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Kopi Lampung</span><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Keripik Pisang</span><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Lainnya</span></div></div><div><h4 class="font-semibold text-slate-700 mb-2">Kuliner</h4><p class="text-slate-500 mb-2">Cobain kuliner lokal dengan rasa yang sangat unik dan memorable.</p><div class="flex space-x-2 text-sm"><span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Rendang</span><span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Gudeg</span><span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Sate</span></div></div></div></div>`;
+                        break;
+                    case 'kangmamat':
+                        contentHTML = `<div class="flex flex-col h-[70vh] max-h-[600px]"><div class="p-4 border-b border-slate-200 flex items-center flex-shrink-0"><svg viewBox="0 0 100 100" class="w-12 h-12 mr-4"><path d="M50 82 C 40 88, 30 85, 25 78 C 20 70, 22 60, 30 55 C 38 50, 62 50, 70 55 C 78 60, 80 70, 75 78 C 70 85, 60 88, 50 82 Z" fill="#FDBF6F"/><rect x="20" y="48" width="60" height="15" rx="5" fill="#2c2c2c"/><rect x="18" y="46" width="64" height="15" rx="7" fill="#4a4a4a"/><path d="M18 48 Q 50 30, 82 48" fill="#4a4a4a"/><circle cx="38" cy="65" r="4" fill="black"/><circle cx="62" cy="65" r="4" fill="black"/><path d="M 40 75 Q 50 78, 60 75" stroke="black" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M 32 72 C 30 70, 25 71, 25 75" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 68 72 C 70 70, 75 71, 75 75" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3 class="font-bold text-lg text-slate-800">KangMamat AI</h3><p class="text-sm text-green-500">Online</p></div><button id="close-modal-btn" class="ml-auto text-slate-500 hover:text-slate-800">&times;</button></div><div id="chat-box" class="flex-grow p-4 space-y-4 overflow-y-auto"><div class="flex"><div class="bg-slate-100 p-3 rounded-lg rounded-bl-none max-w-md">Halo! Saya KangMamat, siap membantu perjalanan Anda. Mau tanya apa?</div></div></div><div class="p-4 border-t border-slate-200 flex-shrink-0"><div class="flex items-center bg-slate-100 rounded-lg"><input id="chat-input" type="text" placeholder="Tanya apa saja..." class="flex-grow bg-transparent focus:outline-none px-4 py-2"><button id="chat-send" class="bg-blue-500 text-white rounded-lg w-10 h-10 flex items-center justify-center m-1"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.949a.75.75 0 00.95.826L11.25 9.25v1.5l-7.598 2.29a.75.75 0 00-.95.826l1.414 4.949a.75.75 0 00.95.826l12.25-3.5a.75.75 0 000-1.39L3.105 2.29z" /></svg></button></div></div></div>`;
+                        break;
+                }
+                modalContent.innerHTML = contentHTML;
+                modalContainer.classList.remove('hidden');
+                modalContent.classList.remove('modal-leave');
+                modalContent.classList.add('modal-enter');
+                if (type === 'kangmamat') {
+                    setupKangMamatChat();
+                    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+                }
+            }
+
+            function closeModal() {
+                modalContent.classList.remove('modal-enter');
+                modalContent.classList.add('modal-leave');
+                setTimeout(() => { modalContainer.classList.add('hidden'); }, 300);
+            }
+            
+            modalContainer.addEventListener('click', (e) => { if (e.target === modalContainer) closeModal(); });
+
+            function setupKangMamatChat() {
+                const chatBox = document.getElementById('chat-box');
+                const chatInput = document.getElementById('chat-input');
+                const chatSend = document.getElementById('chat-send');
+                const sendMessage = () => {
+                    const userMessage = chatInput.value.trim();
+                    if (userMessage === '') return;
+                    chatBox.innerHTML += `<div class="flex justify-end"><div class="bg-blue-500 text-white p-3 rounded-lg rounded-br-none max-w-md">${userMessage}</div></div>`;
+                    chatInput.value = '';
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                    setTimeout(() => {
+                        chatBox.innerHTML += `<div class="flex"><div class="bg-slate-100 p-3 rounded-lg rounded-bl-none max-w-md">Tentu, saya akan carikan informasi terbaik untuk Anda mengenai "${userMessage}".</div></div>`;
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                    }, 1200);
+                };
+                chatSend.addEventListener('click', sendMessage);
+                chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+            }
+
+            // Page Rendering
+            function renderPage(page) {
+                let content = '';
+                switch(page) {
+                    case 'home': content = getHomePageContent(); break;
+                    case 'explore': content = getExplorePageContent(); break;
+                    case 'saved': content = getSavedPageContent(); break;
+                    case 'account': content = getAccountPageContent(); break;
+                }
+                mainContent.innerHTML = `<div class="page-content">${content}</div>`;
+                // Re-attach event listeners for modals on the new content
+                mainContent.querySelectorAll('.modal-trigger').forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        openModal(trigger.dataset.modal);
+                    });
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navLinks.forEach(l => {
+                        l.classList.remove('bg-slate-100', 'font-semibold', 'text-slate-700');
+                        l.classList.add('text-slate-600');
+                        l.querySelector('svg').classList.remove('text-blue-500');
+                    });
+                    link.classList.add('bg-slate-100', 'font-semibold', 'text-slate-700');
+                    link.classList.remove('text-slate-600');
+                    link.querySelector('svg').classList.add('text-blue-500');
+                    renderPage(link.dataset.page);
+                });
+            });
+            
+            aiFab.addEventListener('click', () => openModal('kangmamat'));
+
+            function getHomePageContent() {
+                return `
+                    <div class="relative rounded-xl shadow-lg overflow-hidden mb-8 h-64">
+                        <img src="https://images.pexels.com/photos/19758828/pexels-photo-19758828.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="absolute w-full h-full object-cover" alt="Raja Ampat">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8 text-white"><h1 class="text-4xl font-bold">Hidden Gems in Indonesia</h1><p class="text-lg mt-1">Temukan Pesona Raja Ampat yang Memukau</p></div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">Perencanaan Cepat</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <a href="#" class="col-span-2 md:col-span-4 bg-blue-500 text-white p-6 rounded-xl shadow-lg flex items-center justify-between hover:bg-blue-600 transition-all transform hover:-translate-y-1">
+                                <div class="flex items-center">
+                                    <div class="bg-white/30 p-3 rounded-lg mr-5"><svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m0 0v2.25m0-2.25h1.5m-1.5 0h-1.5m-1.5 0H3m2.25 0v-2.25m0 2.25c0 .621.504 1.125 1.125 1.125h7.5c.621 0 1.125-.504 1.125-1.125v-2.25m0 2.25h-1.5m1.5 0h1.5m-1.5 0H21m-9 0h-1.5" /></svg></div>
+                                    <div><h3 class="font-bold text-xl">My Itinerary</h3><p class="opacity-80">Lihat & atur semua rencana liburanmu</p></div>
+                                </div>
+                                <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                            </a>
+                            <button data-modal="vacation" class="modal-trigger bg-white p-4 rounded-xl text-center shadow hover:shadow-lg transition-shadow transform hover:-translate-y-1"><svg class="w-10 h-10 text-cyan-500 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008v-.008z" /></svg><span class="font-semibold text-slate-700">Vacation</span></button>
+                            <button data-modal="transportasi" class="modal-trigger bg-white p-4 rounded-xl text-center shadow hover:shadow-lg transition-shadow transform hover:-translate-y-1"><svg class="w-10 h-10 text-green-500 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125V14.25m-17.25 4.5v-9m17.25 9v-9m-17.25-2.25H21" /></svg><span class="font-semibold text-slate-700">Transportasi</span></button>
+                            <button data-modal="marketplace" class="modal-trigger bg-white p-4 rounded-xl text-center shadow hover:shadow-lg transition-shadow transform hover:-translate-y-1"><svg class="w-10 h-10 text-amber-500 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c.51 0 .962-.343 1.087-.835l.383-1.437M7.5 14.25L5.106 5.165A2.25 2.25 0 002.856 3H2.25" /></svg><span class="font-semibold text-slate-700">Marketplace</span></button>
+                            <button data-modal="kangmamat" class="modal-trigger bg-white p-4 rounded-xl text-center shadow hover:shadow-lg transition-shadow transform hover:-translate-y-1"><svg class="w-10 h-10 text-orange-500 mx-auto mb-2" viewBox="0 0 100 100"><path d="M50 82 C 40 88, 30 85, 25 78 C 20 70, 22 60, 30 55 C 38 50, 62 50, 70 55 C 78 60, 80 70, 75 78 C 70 85, 60 88, 50 82 Z" fill="#FDBF6F"/><rect x="20" y="48" width="60" height="15" rx="5" fill="#2c2c2c"/><rect x="18" y="46" width="64" height="15" rx="7" fill="#4a4a4a"/><path d="M18 48 Q 50 30, 82 48" fill="#4a4a4a"/><circle cx="38" cy="65" r="4" fill="black"/><circle cx="62" cy="65" r="4" fill="black"/><path d="M 40 75 Q 50 78, 60 75" stroke="black" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="font-semibold text-slate-700">Tanya AI</span></button>
+                        </div>
+                    </div>
+
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">Virtual Tour</h2>
+                        <a href="https://www.roblox.com/share?code=d323f4be81d9424088360186c1853419&type=ExperienceDetails&stamp=1754660806489" target="_blank" class="block relative rounded-xl shadow-lg overflow-hidden h-64 group">
+                            <img src="https://images.pexels.com/photos/33360717/pexels-photo-33360717/free-photo-of-a-man-in-a-white-shirt-and-black-pants-is-walking-on-a-beach.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Roblox Virtual Tour">
+                            <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/20"></div>
+                            <div class="relative p-8 text-white flex flex-col justify-center h-full max-w-lg">
+                                <img src="https://placehold.co/60x60/ffffff/000000?text=R" class="w-16 h-16 rounded-lg mb-4 border-2 border-white/50" alt="Roblox Logo">
+                                <h3 class="font-bold text-3xl">Jelajahi Dunia, Kumpulkan Poin!</h3>
+                                <p class="text-lg mt-2">Mainkan tur virtual interaktif kami di Roblox dan menangkan hadiah menarik.</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="mb-10"><h2 class="text-2xl font-bold text-slate-800 mb-4">Mulai Liburanmu!</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><a href="#" class="h-80 bg-cover bg-center rounded-xl shadow-lg relative overflow-hidden group"><img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=600" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div><h4 class="absolute bottom-5 left-5 text-2xl font-bold text-white">Bali</h4></a><a href="#" class="h-80 bg-cover bg-center rounded-xl shadow-lg relative overflow-hidden group"><img src="https://images.pexels.com/photos/18566202/pexels-photo-18566202/free-photo-of-buddhist-monk-walking-on-the-borobudur-stairs-on-vesak-day.jpeg?auto=compress&cs=tinysrgb&w=600" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div><h4 class="absolute bottom-5 left-5 text-2xl font-bold text-white">Candi Borobudur</h4></a><a href="#" class="h-80 bg-cover bg-center rounded-xl shadow-lg relative overflow-hidden group"><img src="https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=600" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div><h4 class="absolute bottom-5 left-5 text-2xl font-bold text-white">Bromo</h4></a></div></div>
+
+                    <div><h2 class="text-2xl font-bold text-slate-800 mb-4">Rekomendasi Kuliner</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="bg-white rounded-lg shadow overflow-hidden group"><div class="h-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1547573854-74d2a71d43a5?q=80&w=1974&auto=format&fit=crop')"></div><div class="p-4"><h4 class="font-semibold">Rendang Padang</h4><p class="text-sm text-slate-500">Kuliner Lokal</p></div></div><div class="bg-white rounded-lg shadow overflow-hidden group"><div class="h-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop')"></div><div class="p-4"><h4 class="font-semibold">Sate Ayam</h4><p class="text-sm text-slate-500">Trending</p></div></div><div class="bg-white rounded-lg shadow overflow-hidden group"><div class="h-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1626078297424-4497a8695264?q=80&w=1974&auto=format&fit=crop')"></div><div class="p-4"><h4 class="font-semibold">Nasi Goreng</h4><p class="text-sm text-slate-500">Kuliner Lokal</p></div></div><div class="bg-white rounded-lg shadow overflow-hidden group"><div class="h-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1565895742214-144d083ab449?q=80&w=1974&auto=format&fit=crop')"></div><div class="p-4"><h4 class="font-semibold">Gudeg Jogja</h4><p class="text-sm text-slate-500">Wajib Coba</p></div></div></div></div>
+                `;
+            }
+
+            function getExplorePageContent() {
+                return `<h1 class="text-3xl font-bold text-slate-800 mb-6">Jelajahi Indonesia</h1><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="#" class="block relative rounded-xl shadow-lg overflow-hidden h-64 group"><img src="https://images.unsplash.com/photo-1606938482127-2276a137f8f3?q=80&w=1932&auto=format&fit=crop" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div><h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Menemukan Surga di Kepulauan Kei</h4></a>
+                    <a href="#" class="block relative rounded-xl shadow-lg overflow-hidden h-64 group"><img src="https://images.pexels.com/photos/28041446/pexels-photo-28041446.jpeg?auto=compress&cs=tinysrgb&w=600" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div><h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">5 Makanan Lokal Wajib Coba</h4></a>
+                    <a href="#" class="block relative rounded-xl shadow-lg overflow-hidden h-64 group"><img src="https://images.unsplash.com/photo-1622964824612-a322c3b6a3b2?q=80&w=1974&auto=format&fit=crop" class="absolute w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div><h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Rahasia Bukit Barisan yang Megah</h4></a>
+                </div>`;
+            }
+
+            function getSavedPageContent() {
+                return `<div class="h-full flex flex-col items-center justify-center text-center p-4"><svg class="w-32 h-32 text-slate-300 mb-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.5 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg><h2 class="text-2xl font-bold text-slate-700">Simpanan Kosong</h2><p class="text-slate-500 mt-2 max-w-md">Anda belum memiliki simpanan objek wisata. Mulai eksplorasi dan simpan tempat favoritmu untuk dilihat kembali di sini.</p></div>`;
+            }
+
+            function getAccountPageContent() {
+                return `<h1 class="text-3xl font-bold text-slate-800 mb-6">Akun Saya</h1><div class="bg-white p-8 rounded-lg shadow-md max-w-2xl mx-auto"><div class="flex items-center mb-8"><div class="w-24 h-24 rounded-full bg-slate-200 mr-6"></div><div><h2 class="text-3xl font-bold text-slate-800">Tim Perintis</h2><p class="text-slate-500 text-lg">Lokasi: Jakarta</p></div></div><div class="bg-yellow-100 text-yellow-800 p-4 rounded-lg mb-6 flex items-center justify-between"><div class="flex items-center"><svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.868 2.884c.321-.772 1.415-.772 1.736 0l1.681 4.06c.064.155.223.26.394.27l4.472.65c.803.118 1.122 1.106.534 1.655l-3.236 3.153a.375.375 0 00-.107.334l.764 4.453c.137.798-.702 1.402-1.42.993l-3.996-2.1a.375.375 0 00-.352 0l-3.996 2.1c-.718.41-1.557-.195-1.42-1.003l.764-4.453a.375.375 0 00-.107-.334L.932 9.657c-.588-.55-.27-1.537.534-1.655l4.472-.65a.375.375 0 00.394-.27l1.68-4.06z" clip-rule="evenodd" /></svg><span>Anda belum menjadi member Premium.</span></div><button class="font-semibold hover:underline">Upgrade Sekarang</button></div><div class="space-y-4"><div><h3 class="font-semibold text-slate-700 mb-2">Riwayat Liburan</h3><div class="bg-slate-50 p-3 rounded-lg"><p class="text-slate-800">Trip ke Yogyakarta - Agustus 2024</p></div></div><div><h3 class="font-semibold text-slate-700 mb-2">Pengaturan</h3><a href="#" class="block bg-slate-50 p-3 rounded-lg">Ubah Profil</a></div></div></div>`;
+            }
+            
+            // Initial render
+            renderPage('home');
+        });
+    </script>
+</body>
+</html>
